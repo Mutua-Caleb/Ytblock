@@ -1,0 +1,60 @@
+:root {
+  --bg: #f4f5fa;
+  --card: #ffffff;
+  --text: #1b1b1f;
+  --muted: #5b6171;
+  --border: #e3e6ec;
+  --primary: #2d6cdf;
+  --secondary: #5b6171;
+  --success: #2f855a;
+  --danger: #c53030;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --text: #e7e9ee;
+    --muted: #9aa1b1;
+    --border: #2a2f3c;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 16px 16px 48px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text);
+  max-width: 720px; margin-left: auto; margin-right: auto;
+}
+header { display:flex; align-items:center; gap:10px; margin-bottom: 12px; }
+header h1 { margin:0; font-size: 22px; }
+.card { background: var(--card); border:1px solid var(--border); border-radius: 14px; padding:14px; margin: 12px 0; }
+h2 { margin: 0 0 10px; font-size: 17px; }
+label { display:block; font-weight:600; margin-top:10px; font-size:14px; }
+input, textarea, select, button {
+  width: 100%; padding: 11px 12px; font-size: 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  margin-top: 6px;
+}
+textarea { resize: vertical; }
+button {
+  background: var(--primary); color: white; border: none; cursor: pointer; font-weight: 600;
+}
+button.secondary { background: var(--secondary); }
+button.success { background: var(--success); }
+button.danger { background: var(--danger); }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.badge {
+  display:inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; background:#dde; color:#1b1b1f;
+}
+.badge.pending { background:#fef3c7; color:#92400e; }
+.badge.submitted { background:#dbeafe; color:#1e40af; }
+.badge.approved { background:#d1fae5; color:#065f46; }
+.muted { color: var(--muted); font-size: 13px; }
+pre {
+  background:#0b0d13; color:#e6ebff; padding: 12px; border-radius: 10px;
+  overflow:auto; white-space: pre-wrap; font-size: 12px; line-height: 1.4;
+}
+footer { text-align: center; margin-top: 18px; }
+[hidden] { display: none !important; }

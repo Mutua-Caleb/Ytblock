@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2d6cdf" />
+  <title>YT Block — Parent Control</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>YT Block</h1>
+    <span id="roleBadge" class="badge">parent</span>
+  </header>
+
+  <section class="card">
+    <h2>Connection</h2>
+    <label for="apiBase">Controller URL</label>
+    <input id="apiBase" placeholder="https://your-controller.example.com" autocomplete="off" />
+    <label for="device">Device ID</label>
+    <input id="device" placeholder="my-windows-pc" autocomplete="off" />
+    <label for="token">Token</label>
+    <input id="token" type="password" placeholder="Bearer token" autocomplete="off" />
+    <div class="row">
+      <button class="secondary" data-role="parent">Parent</button>
+      <button class="secondary" data-role="kid">Kid</button>
+    </div>
+    <button id="saveBtn" class="secondary">Save settings</button>
+  </section>
+
+  <section class="card" id="taskCard">
+    <h2>Task <span id="taskStatus" class="badge">none</span></h2>
+    <p id="taskDescBox" class="muted">No active task.</p>
+
+    <div data-only-role="parent">
+      <label for="taskDesc">New task description</label>
+      <input id="taskDesc" placeholder="e.g. Finish homework, clean room" />
+      <label for="extraDomains">Extra blocked sites (one per line, while task pending)</label>
+      <textarea id="extraDomains" rows="3" placeholder="instagram.com"></textarea>
+      <button id="createTaskBtn">Set task &amp; block</button>
+      <div class="row">
+        <button id="approveBtn" class="success">Approve</button>
+        <button id="clearBtn" class="danger">Clear</button>
+      </div>
+    </div>
+
+    <div data-only-role="kid" hidden>
+      <label for="submissionNote">Tell parent how you finished</label>
+      <textarea id="submissionNote" rows="3" placeholder="e.g. Homework page 24 done"></textarea>
+      <button id="submitTaskBtn" class="success">I finished — submit</button>
+    </div>
+  </section>
+
+  <section class="card" data-only-role="parent">
+    <h2>Manual blocking</h2>
+    <div class="row">
+      <button id="blockYtBtn">Block YouTube</button>
+      <button id="unblockYtBtn" class="secondary">Unblock YouTube</button>
+    </div>
+    <label for="domains">Custom domains</label>
+    <textarea id="domains" rows="5" placeholder="instagram.com"></textarea>
+    <button id="applyDomainsBtn">Apply custom list</button>
+  </section>
+
+  <section class="card">
+    <h2>Status</h2>
+    <button id="refreshBtn" class="secondary">Refresh</button>
+    <pre id="out">(no data)</pre>
+  </section>
+
+  <footer class="muted">
+    Hosted as a PWA. Add to home screen for app-like access.
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
