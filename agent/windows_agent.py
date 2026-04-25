@@ -72,7 +72,7 @@ def apply_hosts_policy(domains: list[str]) -> None:
     subprocess.run(["ipconfig", "/flushdns"], capture_output=True, text=True, check=False)
 
 
-def fetch_policy(cfg: Config) -> dict:
+def fetch_next(cfg: Config) -> dict:
     url = f"{cfg.control_url.rstrip('/')}/api/device/{cfg.device_id}/next"
     r = requests.get(
         url,
@@ -80,7 +80,7 @@ def fetch_policy(cfg: Config) -> dict:
         timeout=15,
     )
     r.raise_for_status()
-    return r.json().get("policy", {})
+    return r.json()
 
 
 def run() -> None:
@@ -99,23 +99,29 @@ def run() -> None:
 
     print(f"[agent] started for device={cfg.device_id} polling every {cfg.poll_interval}s")
 
-    last_applied: tuple[bool, tuple[str, ...]] | None = None
+    last_applied: tuple[str, ...] | None = None
 
     while True:
         try:
-            p = fetch_policy(cfg)
-            block_youtube = bool(p.get("block_youtube", False))
-            custom_domains = [str(x).strip().lower() for x in p.get("custom_domains", []) if str(x).strip()]
+            data = fetch_next(cfg)
+            effective = data.get("effective_domains")
+            if effective is None:
+                policy = data.get("policy", {})
+                block_youtube = bool(policy.get("block_youtube", False))
+                custom = [str(x).strip().lower() for x in policy.get("custom_domains", []) if str(x).strip()]
+                target = set(custom)
+                if block_youtube:
+                    target.update(YOUTUBE_DOMAINS)
+                effective = sorted(target)
+            else:
+                effective = [str(x).strip().lower() for x in effective if str(x).strip()]
 
-            target = set(custom_domains)
-            if block_youtube:
-                target.update(YOUTUBE_DOMAINS)
-
-            signature = (block_youtube, tuple(sorted(target)))
+            signature = tuple(sorted(set(effective)))
             if signature != last_applied:
-                apply_hosts_policy(sorted(target))
+                apply_hosts_policy(list(signature))
                 last_applied = signature
-                print(f"[agent] applied policy: youtube={block_youtube}, domains={sorted(target)}")
+                task = data.get("task") or {}
+                print(f"[agent] applied {len(signature)} domains; task={task.get('status', 'none')!r}")
 
         except Exception as exc:
             print(f"[agent] error: {exc}")
