@@ -49,7 +49,7 @@ if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
 
 Register-ScheduledTask `
     -TaskName    $TaskName `
-    -Description "Ytblock — polls controller and updates hosts file" `
+    -Description "Ytblock - polls controller and updates hosts file" `
     -Action      $action `
     -Trigger     $trigger `
     -Principal   $principal `
